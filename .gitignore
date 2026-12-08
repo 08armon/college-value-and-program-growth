@@ -179,3 +179,15 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# data and database files are large and can be re-created
+data/raw/
+*.duckdb
+*.duckdb.wal
+
+# dbt build output
+college_dbt/target/
+college_dbt/logs/
+college_dbt/dbt_packages/
+.venv/
+.DS_Store
