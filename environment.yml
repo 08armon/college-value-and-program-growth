@@ -1,0 +1,22 @@
+# Conda environment for the College Value & Program Growth project.
+#
+# Create it once (in Terminal, from the folder that holds this file):
+#     conda env create -f environment.yml
+# Then, each time you work on the project:
+#     conda activate college
+#
+# To start over:  conda env remove -n college
+name: college
+channels:
+  - conda-forge   # free community channel (avoids the Anaconda Terms of Service prompt)
+  - nodefaults
+dependencies:
+  - python=3.12   # dbt Core 1.11 supports Python 3.10-3.13; avoid 3.14
+  - pip
+  - pip:
+      - duckdb
+      - dbt-core~=1.11.0   # 1.12 needs an extra parser download that can fail on macOS
+      - dbt-duckdb
+      - pandas
+      - requests
+      - openpyxl

@@ -1,0 +1,8 @@
+# Python packages for this project.
+# dbt Core is held at 1.11: version 1.12 needs an extra parser download that can fail on macOS.
+duckdb
+dbt-core~=1.11.0
+dbt-duckdb
+pandas
+requests
+openpyxl
