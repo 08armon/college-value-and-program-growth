@@ -1,0 +1,45 @@
+# Checks on the intermediate models.
+# severity: warn reports a problem as a warning instead of a failure: used where a
+# few gaps are possible in the source data and should be looked at, not block the build.
+
+version: 2
+
+models:
+  - name: int_institutions
+    description: Operating schools that mainly award bachelor's degrees, with labels and peer-group bands.
+    columns:
+      - name: unitid
+        data_tests: [unique, not_null]
+      - name: school_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Public', 'Private nonprofit', 'Private for-profit']
+      - name: selectivity_band
+        data_tests: [not_null]
+      - name: region
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: urbanicity
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: size_band
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+
+  - name: int_completions
+    description: Bachelor's first majors by school, 4-digit CIP 2020 field and year, 2014-2024.
+    columns:
+      - name: unitid
+        data_tests: [not_null]
+      - name: year
+        data_tests: [not_null]
+      - name: cip4
+        data_tests: [not_null]

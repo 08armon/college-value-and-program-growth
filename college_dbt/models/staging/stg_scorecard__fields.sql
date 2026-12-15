@@ -10,7 +10,12 @@ with source as (
 )
 
 select
+    -- unitid is empty on some rows: those programs are reported for a whole school
+    -- system (its 6-digit OPE ID) rather than one campus. They are kept, because they
+    -- still count toward national figures by field; school-level joins leave them out.
     try_cast(UNITID as integer)                 as unitid,
+    OPEID6                                      as opeid6,
+    INSTNM                                      as institution_name,
 
     -- Four-digit field code as text, e.g. '2601'. lpad restores a dropped leading
     -- zero ('101' -> '0101') so the codes always match the IPEDS ones.

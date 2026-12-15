@@ -1,0 +1,56 @@
+# Checks on the staging models. dbt runs them with `dbt test`.
+# Each check is a query that looks for bad rows; it passes when it finds none.
+
+version: 2
+
+models:
+  - name: stg_ipeds__completions
+    description: IPEDS Completions, 2014-2024, one row per school x field x major x award level x year.
+    columns:
+      - name: unitid
+        data_tests: [not_null]
+      - name: year
+        data_tests: [not_null]       # a NULL here means a file name did not match c<year>_a
+      - name: award_level
+        data_tests: [not_null]
+      - name: major_number
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2]
+                quote: false
+
+  - name: stg_ipeds__directory
+    description: IPEDS Directory (hd2024), one row per school.
+    columns:
+      - name: unitid
+        data_tests: [unique, not_null]
+
+  - name: stg_scorecard__institutions
+    description: College Scorecard institution file, one row per school.
+    columns:
+      - name: unitid
+        data_tests: [unique, not_null]
+
+  - name: stg_scorecard__fields
+    description: College Scorecard field-of-study file, one row per school x field x credential.
+    columns:
+      - name: unitid
+        data_tests:
+          - not_null:
+              config:
+                severity: warn   # about 5,600 rows are reported for a school system (opeid6) with no campus ID
+      - name: credential_level
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6, 7, 8]
+                quote: false
+
+  - name: stg_cip__crosswalk
+    description: CIP 2010 to CIP 2020 crosswalk, six-digit codes only.
+    columns:
+      - name: cip2010
+        data_tests: [not_null]
+      - name: cip2020
+        data_tests: [not_null]
