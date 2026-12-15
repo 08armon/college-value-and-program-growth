@@ -1,0 +1,37 @@
+# Sources: where dbt finds the raw data files.
+# Each entry gives a short name to one raw file (or group of files) in data/raw/.
+# Models then refer to it as {{ source('raw', '<name>') }} instead of a file path.
+# Paths start with ../ because dbt runs from inside the college_dbt folder.
+# all_varchar=true reads every column as text, so values such as
+# "PrivacySuppressed" or "01.0999" arrive unchanged; staging models convert types.
+
+version: 2
+
+sources:
+  - name: raw
+    description: Raw files downloaded into data/raw/ (not stored on GitHub).
+    tables:
+      - name: scorecard_institutions
+        description: College Scorecard, most recent institution-level file. One row per school.
+        meta:
+          external_location: "read_csv('../data/raw/scorecard/Most-Recent-Cohorts-Institution*.csv', all_varchar=true)"
+
+      - name: scorecard_fields
+        description: College Scorecard, most recent field-of-study file. One row per school, field and credential level.
+        meta:
+          external_location: "read_csv('../data/raw/scorecard/Most-Recent-Cohorts-Field-of-Study*.csv', all_varchar=true)"
+
+      - name: ipeds_completions
+        description: IPEDS Completions files, one per year (c2014_a ... c2024_a, including revised _rv files).
+        meta:
+          external_location: "read_csv('../data/raw/ipeds/c20*_a*.csv', all_varchar=true, union_by_name=true, filename=true)"
+
+      - name: ipeds_directory
+        description: IPEDS Directory file for the newest year (hd2024). One row per school.
+        meta:
+          external_location: "read_csv('../data/raw/ipeds/hd20*.csv', all_varchar=true)"
+
+      - name: cip_crosswalk
+        description: NCES crosswalk from CIP 2010 to CIP 2020 field codes.
+        meta:
+          external_location: "read_csv('../data/raw/cip/*.csv', all_varchar=true)"

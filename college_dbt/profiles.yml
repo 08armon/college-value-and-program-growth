@@ -1,0 +1,7 @@
+college_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/college.duckdb   # the database file (ignored by Git)
+      threads: 4
