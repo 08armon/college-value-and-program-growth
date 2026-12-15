@@ -1,0 +1,30 @@
+# Descriptions and checks for the two lookup tables in this folder.
+# column_types makes sure the codes load as whole numbers, so they join
+# to the integer codes in the staging models.
+
+version: 2
+
+seeds:
+  - name: region_labels
+    description: Names for the IPEDS / Scorecard region codes (OBEREG, REGION), 0-9.
+    config:
+      column_types:
+        region_code: integer
+        region: varchar
+    columns:
+      - name: region_code
+        data_tests: [unique, not_null]
+      - name: region
+        data_tests: [not_null]
+
+  - name: control_labels
+    description: Names for the type-of-school codes (CONTROL), 1-3.
+    config:
+      column_types:
+        control_code: integer
+        control: varchar
+    columns:
+      - name: control_code
+        data_tests: [unique, not_null]
+      - name: control
+        data_tests: [not_null]
