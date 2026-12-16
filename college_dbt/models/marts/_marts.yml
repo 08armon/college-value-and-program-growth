@@ -1,0 +1,28 @@
+# Checks on the final tables (marts). Entries for mart_program_growth and
+# mart_program_trend are added in Part 4, Steps 2 and 3.
+
+version: 2
+
+models:
+  - name: mart_institution_value
+    description: One row per school with its peer group, the group's medians, the school's gaps and a peer verdict.
+    columns:
+      - name: unitid
+        data_tests: [unique, not_null]
+      - name: school_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Public', 'Private nonprofit', 'Private for-profit']
+      - name: peer_verdict
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 'Outperforms peers'
+                  - 'Close to peers'
+                  - 'Underperforms peers'
+                  - 'Missing outcome data'
+                  - 'Peer group too small'
+                  - 'No peer group (missing size or type)'
