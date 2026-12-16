@@ -67,13 +67,16 @@ One row per school × field × first or second major × award level.
 | `COSTT4_A` | Average cost of attendance | | 2024–25 |
 | `NPT4_PUB`, `NPT4_PRIV` | Average net price, public / private | Combine into one column | 2024–25 |
 | `PCTPELL` | Share of all undergraduates with a Pell grant | (`PCTPELL_DCS` = degree/certificate-seeking only) | 2024–25 |
-| `C150_4` | Graduation within 150% of normal time, four-year schools | | Students who started in 2019 |
+| `OMAWDP8_ALL_POOLED_SUPP` | Share of all students (full- and part-time, first-time and transfer) with an award within 8 years, two entering years pooled | **Used as the graduation rate**; the rate collegescorecard.ed.gov shows. `OMAWDP8_ALL` = latest entering year only | Outcome Measures cohorts |
+| `C150_4` | Graduation within 150% of normal time, four-year schools, first-time full-time students only | Kept for reference; blank or overstated at online schools | Students who started in 2019 |
 | `RET_FT4` | First-year retention, full-time | | Fall 2023 starters |
 | `GRAD_DEBT_MDN` | Median federal debt of completers | | Fiscal years 2024–2025 |
 | `MD_EARN_WNE_P10` | Median earnings 10 years after entry | | Entered 2011–13, measured 2022–23 |
-| `MD_EARN_WNE_1YR`, `_4YR`, `_5YR`, `_7YR` | Median earnings 1, 4, 5 and 7 years after completion | 7-year added October 15, 2026 | Measured 2022–23 |
+| `MD_EARN_WNE_1YR`, `_4YR`, `_5YR`, `_7YR` | Median earnings of graduates 1, 4, 5 and 7 years after completion | **`_4YR` is used as median earnings**, as on collegescorecard.ed.gov; 7-year added October 15, 2026 | Measured 2022–23 |
 
 Values that fail privacy rules appear as the text `PrivacySuppressed`; `try_cast` in staging turns them into NULL.
+
+Earnings come from federal loan and tax records, which are kept by 6-digit OPEID. Branches that share an OPEID (for example Arizona State University Campus Immersion and Digital Immersion) get the same earnings value.
 
 ## College Scorecard, field-of-study file
 

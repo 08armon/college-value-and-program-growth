@@ -6,6 +6,8 @@
 -- Peer group = school type x selectivity band x size band
 --   (e.g. 'Public | 2 Selective (25-59%) | 4 15,000+').
 -- For each group: the median graduation rate, earnings and net price.
+-- Graduation rate = all students, award within 8 years; earnings = graduates,
+-- 4 years after completing (the measures collegescorecard.ed.gov shows).
 -- For each school: how far it sits above or below its group's median.
 --
 -- Rules (state them in the README):
@@ -31,9 +33,9 @@ peers as (
         peer_group,
         count(*)                                                                    as peer_count,
         count(*) filter (where graduation_rate is not null
-                           and median_earnings_10yr is not null)                    as peers_with_outcomes,
+                           and median_earnings is not null)                         as peers_with_outcomes,
         median(graduation_rate)                                                     as peer_graduation_rate,
-        median(median_earnings_10yr)                                                as peer_earnings,
+        median(median_earnings)                                                     as peer_earnings,
         median(net_price)                                                           as peer_net_price
     from schools
     where peer_group is not null
@@ -56,7 +58,7 @@ compared as (
         case when coalesce(p.peers_with_outcomes, 0) >= 10
              then s.graduation_rate - p.peer_graduation_rate end      as graduation_gap,  -- 0.07 = 7 points higher
         case when coalesce(p.peers_with_outcomes, 0) >= 10
-             then s.median_earnings_10yr / p.peer_earnings - 1 end    as earnings_gap,    -- 0.12 = 12% higher
+             then s.median_earnings / p.peer_earnings - 1 end         as earnings_gap,    -- 0.12 = 12% higher
         case when coalesce(p.peers_with_outcomes, 0) >= 10
              then s.net_price / p.peer_net_price - 1 end              as net_price_gap    -- -0.10 = 10% cheaper
     from schools s
