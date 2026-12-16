@@ -1,5 +1,4 @@
-# Checks on the final tables (marts). The entry for mart_program_trend is added
-# in Part 4, Step 3.
+# Checks on the final tables (marts).
 
 version: 2
 
@@ -44,3 +43,13 @@ models:
                   - 'Slower growth, lower pay'
                   - 'Too small in 2014-2016'
                   - 'No earnings data'
+
+  - name: mart_program_trend
+    description: One row per 4-digit field of study per year, 2014-2024, with national bachelor's first majors and the field's share of all bachelor's degrees.
+    columns:
+      - name: cip4
+        data_tests: [not_null]
+      - name: year
+        data_tests: [not_null]
+      - name: awards
+        data_tests: [not_null]
