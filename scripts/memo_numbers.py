@@ -122,7 +122,7 @@ SECTIONS = [
             round(any_value(median_earnings)) :: integer    as median_earnings
         from mart_program_growth
         group by all
-        order by fields desc
+        order by fields desc, quadrant          -- quadrant breaks ties, so the order never changes
     """),
     ("9. Largest faster-growing, higher-paid fields", "[CS_GROWTH], [CS_EARN] = Computer Science row; [FIELD_1], [FIELD_2] = other examples", """
         select

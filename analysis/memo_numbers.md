@@ -90,8 +90,8 @@ Fills: [N_FH] = 'Faster growth, higher pay' fields; [DEG_FH] = its degrees a yea
 | Too small in 2014-2016 | 194 | 44,521 | -0.1 | 67,521 |
 | Faster growth, higher pay | 57 | 655,285 | -0.1 | 67,521 |
 | Slower growth, lower pay | 57 | 510,279 | -0.1 | 67,521 |
-| Slower growth, higher pay | 35 | 341,508 | -0.1 | 67,521 |
 | Faster growth, lower pay | 35 | 447,383 | -0.1 | 67,521 |
+| Slower growth, higher pay | 35 | 341,508 | -0.1 | 67,521 |
 
 ## 9. Largest faster-growing, higher-paid fields
 

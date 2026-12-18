@@ -105,7 +105,7 @@ def main():
         select quadrant, count(*) as fields, round(sum(awards_end)) as degrees_per_year_2022_24
         from mart_program_growth
         group by all
-        order by fields desc
+        order by fields desc, quadrant          -- quadrant breaks ties, so the order never changes
     """))
 
     sections.append("## 5. Spot-check list\n\n"

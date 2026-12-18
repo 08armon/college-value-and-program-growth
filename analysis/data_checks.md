@@ -1,6 +1,6 @@
 # Data checks
 
-Generated on December 16, 2026 by `scripts/data_checks.py` from the dbt marts.
+Generated on December 18, 2026 by `scripts/data_checks.py` from the dbt marts.
 
 ## 1. National bachelor's first majors by year
 
@@ -54,10 +54,10 @@ Missing values come from the source data (privacy suppression, test-optional sch
 | quadrant | fields | degrees_per_year_2022_24 |
 |---|---|---|
 | Too small in 2014-2016 | 194 | 44,521.0 |
-| Slower growth, lower pay | 57 | 510,279.0 |
 | Faster growth, higher pay | 57 | 655,285.0 |
-| Slower growth, higher pay | 35 | 341,508.0 |
+| Slower growth, lower pay | 57 | 510,279.0 |
 | Faster growth, lower pay | 35 | 447,383.0 |
+| Slower growth, higher pay | 35 | 341,508.0 |
 
 ## 5. Spot-check list
 
