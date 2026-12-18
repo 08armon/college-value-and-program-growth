@@ -31,6 +31,11 @@ models:
     columns:
       - name: cip4
         data_tests: [unique, not_null]
+      - name: field_family
+        data_tests:
+          - not_null:
+              config:
+                severity: warn   # a warning names a 2-digit code missing from seeds/cip2_families.csv
       - name: quadrant
         data_tests:
           - not_null
@@ -53,3 +58,8 @@ models:
         data_tests: [not_null]
       - name: awards
         data_tests: [not_null]
+      - name: field_family
+        data_tests:
+          - not_null:
+              config:
+                severity: warn   # a warning names a 2-digit code missing from seeds/cip2_families.csv

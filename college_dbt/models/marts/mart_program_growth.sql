@@ -9,6 +9,9 @@
 --           weighted by the number of graduates whose earnings were measured
 --           (Scorecard, bachelor's programs, 2024 dollars).
 --
+-- Family:   the field's 2-digit CIP family name from the cip2_families seed, for the
+--           dashboard filter (e.g. '11' = Computer and information sciences).
+--
 -- Quadrant: each field compared with the median field on growth and on earnings.
 --   "Faster" / "slower" and "higher" / "lower" are relative to that median, not good
 --   or bad in themselves. Only fields with at least 500 degrees a year in 2014-2016
@@ -72,6 +75,7 @@ rated as (
     select
         g.cip4,
         g.cip2,
+        f.field_family,
         n.field_name,
         g.awards_start,
         g.awards_end,
@@ -85,6 +89,8 @@ rated as (
     from growth g
     left join earnings e    using (cip4)
     left join field_names n using (cip4)
+    left join {{ ref('cip2_families') }} f
+        on lpad(f.cip2, 2, '0') = g.cip2     -- lpad: safe even if a leading zero was lost
 
 ),
 

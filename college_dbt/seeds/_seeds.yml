@@ -1,6 +1,7 @@
-# Descriptions and checks for the two lookup tables in this folder.
-# column_types makes sure the codes load as whole numbers, so they join
-# to the integer codes in the staging models.
+# Descriptions and checks for the three lookup tables in this folder.
+# column_types makes sure the region and control codes load as whole numbers, so
+# they join to the integer codes in the staging models, and that the CIP family
+# codes load as text, so '01' keeps its leading zero.
 
 version: 2
 
@@ -27,4 +28,19 @@ seeds:
       - name: control_code
         data_tests: [unique, not_null]
       - name: control
+        data_tests: [not_null]
+
+  - name: cip2_families
+    description: >
+      Names for the 2-digit CIP 2020 field families ('01' to '61'). field_family is a
+      short name for dashboard filters; cip2_title is the official NCES title.
+    config:
+      column_types:
+        cip2: varchar
+        field_family: varchar
+        cip2_title: varchar
+    columns:
+      - name: cip2
+        data_tests: [unique, not_null]
+      - name: field_family
         data_tests: [not_null]

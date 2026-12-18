@@ -52,12 +52,13 @@ CSV copies of the three dbt marts, written by `scripts/export_for_tableau.py` fr
 
 ## mart_program_growth.csv
 
-378 rows, 15 columns.
+378 rows, 16 columns.
 
 | Column | Type |
 |---|---|
 | `cip4` | VARCHAR |
 | `cip2` | VARCHAR |
+| `field_family` | VARCHAR |
 | `field_name` | VARCHAR |
 | `awards_start` | DOUBLE |
 | `awards_end` | DOUBLE |
@@ -74,13 +75,14 @@ CSV copies of the three dbt marts, written by `scripts/export_for_tableau.py` fr
 
 ## mart_program_trend.csv
 
-4,158 rows, 8 columns.
+4,158 rows, 9 columns.
 
 | Column | Type |
 |---|---|
 | `year` | INTEGER |
 | `cip4` | VARCHAR |
 | `cip2` | VARCHAR |
+| `field_family` | VARCHAR |
 | `field_name` | VARCHAR |
 | `quadrant` | VARCHAR |
 | `awards` | HUGEINT |

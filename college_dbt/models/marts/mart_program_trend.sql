@@ -5,7 +5,7 @@
 --
 -- Every field has a row for every year: a year with no degrees shows 0 rather than
 -- being missing, so lines in Tableau don't skip years.
--- field_name and quadrant come from mart_program_growth, so a field clicked on the
+-- field_family, field_name and quadrant come from mart_program_growth, so a field clicked on the
 -- quadrant chart can filter this table by cip4.
 
 with yearly as (
@@ -42,6 +42,7 @@ select
     f.year,
     f.cip4,
     left(f.cip4, 2)                                                     as cip2,
+    m.field_family,
     m.field_name,
     m.quadrant,
     f.awards,
