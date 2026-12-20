@@ -12,6 +12,12 @@ This project compares **1,935 currently operating, mainly bachelor's-granting co
 
 ---
 
+## Executive briefing
+
+A 13-slide briefing for an academic planning office: four findings, the evidence behind each, three recommendations, limits and proposed next steps.
+
+**[View the briefing (PDF)](presentation/College_Value_Program_Growth_Executive_Briefing.pdf)** · [Download the PowerPoint](presentation/College_Value_Program_Growth_Executive_Briefing.pptx)
+
 ## Key findings
 
 1. **244 colleges beat similar schools on both graduation and earnings.** Each college is compared with schools of the same type, selectivity and size, rather than ranked against every other college. Of the 1,665 colleges with enough data and peers to compare, 244 (15%) outperform, 216 underperform and 1,205 are close to their peers. The 244 graduate students at least 5 points more often, and their graduates earn at least 10% more, than the median of their peer group. 51 of them also charge less than their peers, among them MIT, Michigan Technological University and the University of Washington's Tacoma and Bothell campuses. *(Dashboard: Value)*
@@ -146,6 +152,7 @@ college-value-and-program-growth/
 │   ├── field_reference.md        every field used, with codes and data years
 │   ├── raw/                      downloaded files (not uploaded)
 │   └── exports/                  CSVs read by Tableau, with a column list
+├── presentation/                executive briefing (PowerPoint and PDF)
 ├── analysis/
 │   ├── findings_memo.md          one-page memo with recommendations
 │   ├── data_checks.md            data-quality report
