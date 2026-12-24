@@ -10,7 +10,7 @@
 -- 4 years after completing (the measures collegescorecard.ed.gov shows).
 -- For each school: how far it sits above or below its group's median.
 --
--- Rules (state them in the README):
+-- Rules:
 --   * A peer group needs at least 10 schools with both a graduation rate and
 --     earnings; otherwise the comparison is not made.
 --   * Outperforms peers  = graduation rate 5+ points AND earnings 10%+ above the median.

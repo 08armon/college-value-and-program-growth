@@ -6,11 +6,7 @@ What it downloads:
   - Directory (HD<year>): one row per school, for that same newest year.
   - The data dictionary (an Excel file) for each of them, into data/raw/ipeds/dictionaries/.
 
-How to run it (from the project folder, with the college environment active):
-    python scripts/download_data.py
-
-Running it again is safe: files you already have are skipped, so after an
-interrupted run, just run it again.
+Files already in data/raw/ipeds/ are skipped.
 """
 import datetime
 import io
@@ -20,21 +16,21 @@ from pathlib import Path
 
 import requests
 
-PROJECT = Path(__file__).resolve().parents[1]           # the project folder (one level above scripts/)
-RAW = PROJECT / "data" / "raw" / "ipeds"                # where the CSV files go
-DICTIONARIES = RAW / "dictionaries"                     # where the Excel data dictionaries go
-URL = "https://nces.ed.gov/ipeds/datacenter/data/{name}.zip"   # IPEDS address pattern for every file
-FIRST_YEAR = 2014                                       # first completions year to download
-LATEST_TO_TRY = datetime.date.today().year              # the script stops at the first year not yet published
+PROJECT = Path(__file__).resolve().parents[1]
+RAW = PROJECT / "data" / "raw" / "ipeds"
+DICTIONARIES = RAW / "dictionaries"
+URL = "https://nces.ed.gov/ipeds/datacenter/data/{name}.zip"
+FIRST_YEAR = 2014                                       # first completions year
+LATEST_TO_TRY = datetime.date.today().year              # stops at the first year not yet published
 HEADERS = {"User-Agent": "Mozilla/5.0 (college-value-and-program-growth download script)"}
 
 
 def fetch_zip(name):
     """Return one IPEDS zip file as an open archive, or None if IPEDS has not published it."""
     response = requests.get(URL.format(name=name), headers=HEADERS, timeout=300)
-    if response.status_code == 404:                     # no such file (year not published yet)
+    if response.status_code == 404:                     # year not published yet
         return None
-    response.raise_for_status()                         # any other error stops the script with a message
+    response.raise_for_status()
     try:
         return zipfile.ZipFile(io.BytesIO(response.content))
     except zipfile.BadZipFile:                          # IPEDS sometimes answers a missing file with a web page
@@ -45,7 +41,7 @@ def extract_lowercase(archive, folder):
     """Unzip every file into folder, with lowercase file names (the dbt sources expect c2014_a.csv)."""
     folder.mkdir(parents=True, exist_ok=True)
     for member in archive.namelist():
-        if member.endswith("/"):                        # skip folder entries
+        if member.endswith("/"):
             continue
         target = folder / Path(member).name.lower()
         target.write_bytes(archive.read(member))
@@ -98,15 +94,14 @@ def main():
 
     if not years:
         sys.exit(
-            "\nNo completions files were downloaded. Open "
-            "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx in your browser to check that "
-            "the IPEDS site is working, then run this script again."
+            "\nNo completions files were downloaded. "
+            "Check that https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx is reachable."
         )
 
     newest = years[-1]
     print("\nDirectory file, for the newest year:")
     if not download(f"HD{newest}"):
-        print(f"  HD{newest}: not found. Check the IPEDS Complete Data Files page for the newest HD file.")
+        print(f"  HD{newest}: not found on the IPEDS Complete Data Files page.")
 
     csv_count = len(list(RAW.glob("*.csv")))
     print(f"\nDone: completions for {years[0]}-{newest} ({len(years)} years) and the directory file.")
@@ -118,9 +113,7 @@ if __name__ == "__main__":
         main()
     except requests.exceptions.SSLError:
         sys.exit(
-            "\nSecure-connection (SSL) error. Some networks, often campus Wi-Fi, block this kind of "
-            "download. Try another network (home Wi-Fi or a phone hotspot), then run the script again."
+            "\nSecure-connection (SSL) error. Some networks, often campus Wi-Fi, block these downloads."
         )
     except requests.exceptions.RequestException as error:
-        sys.exit(f"\nDownload failed: {error}\nCheck your internet connection and run the script again; "
-                 "files already downloaded will be skipped.")
+        sys.exit(f"\nDownload failed: {error}\nFiles already downloaded are skipped on the next run.")

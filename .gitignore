@@ -191,3 +191,4 @@ college_dbt/logs/
 college_dbt/dbt_packages/
 .venv/
 .DS_Store
+college_dbt/.user.yml

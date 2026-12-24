@@ -5,22 +5,18 @@ The script writes to data/exports/:
   mart_institution_value.csv   one row per school
   mart_program_growth.csv      one row per field of study
   mart_program_trend.csv       one row per field of study per year
-  README.md                    what each file holds: row count and columns
-
-Run it from the project folder, with the college environment active, after `dbt build`:
-    python scripts/export_for_tableau.py
+  README.md                    row count and columns of each file
 """
 from pathlib import Path
 
 import duckdb
 
-PROJECT = Path(__file__).resolve().parents[1]           # the project folder
+PROJECT = Path(__file__).resolve().parents[1]
 DATABASE = PROJECT / "data" / "college.duckdb"          # built by dbt
-EXPORTS = PROJECT / "data" / "exports"                  # the folder Tableau reads
+EXPORTS = PROJECT / "data" / "exports"
 
-# Each table and the order its rows are written in. A fixed order means that when
-# the data hasn't changed, the files don't change either, so GitHub Desktop only
-# lists an export when its contents really changed.
+# Row order for each table. A fixed order keeps the files identical when the data
+# hasn't changed.
 TABLES = {
     "mart_institution_value": "unitid",
     "mart_program_growth": "cip4",
@@ -39,13 +35,13 @@ def main():
         "# Tableau exports",
         "",
         "CSV copies of the three dbt marts, written by `scripts/export_for_tableau.py` "
-        "from `data/college.duckdb`. Tableau Public reads these files. Re-run the script "
-        "after every `dbt build`. Empty cells are missing values (NULL).",
+        "from `data/college.duckdb`. Tableau Public reads these files. "
+        "Empty cells are missing values (NULL).",
     ]
 
     for table, order in TABLES.items():
         path = EXPORTS / f"{table}.csv"
-        sql_path = path.as_posix().replace("'", "''")   # safe inside a SQL string
+        sql_path = path.as_posix().replace("'", "''")   # escape quotes for the SQL string
         con.execute(f"copy (select * from {table} order by {order}) to '{sql_path}' (header, delimiter ',')")
 
         rows = con.execute(f"select count(*) from {table}").fetchone()[0]

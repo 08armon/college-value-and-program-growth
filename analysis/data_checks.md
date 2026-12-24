@@ -4,7 +4,7 @@ Generated on December 18, 2026 by `scripts/data_checks.py` from the dbt marts.
 
 ## 1. National bachelor's first majors by year
 
-Expected: about 2 million a year, changing by a few percent at most.
+National totals are about 2 million a year and change by a few percent a year.
 
 | year | bachelors | pct_change |
 |---|---|---|
@@ -41,7 +41,7 @@ Scope: currently operating schools that mainly award bachelor's degrees.
 
 ## 3. Coverage: share of schools with each measure (%)
 
-Missing values come from the source data (privacy suppression, test-optional schools, open admissions). Report these in the README's limitations.
+Missing values come from the source data (privacy suppression, test-optional schools, open admissions).
 
 | school_type | schools | graduation_rate | earnings | net_price | admission_rate | sat_average | pell_share |
 |---|---|---|---|---|---|---|---|
@@ -61,7 +61,7 @@ Missing values come from the source data (privacy suppression, test-optional sch
 
 ## 5. Spot-check list
 
-The ten largest schools in scope. Compare two or three with their pages on https://collegescorecard.ed.gov/: graduation rate, earnings and net price should match.
+The ten largest schools in scope, for comparison with their pages on https://collegescorecard.ed.gov/.
 
 | institution_name | state | undergrad_enrollment | graduation_rate_pct | median_earnings | net_price | peer_verdict |
 |---|---|---|---|---|---|---|

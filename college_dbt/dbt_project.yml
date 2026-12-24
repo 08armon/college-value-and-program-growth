@@ -1,14 +1,14 @@
 name: college_dbt
 version: "1.0.0"
-profile: college_dbt          # which connection in profiles.yml to use
+profile: college_dbt
 model-paths: ["models"]
 seed-paths: ["seeds"]
 test-paths: ["tests"]
 models:
   college_dbt:
     staging:
-      +materialized: view     # cheap: re-reads the raw files each time
+      +materialized: view
     intermediate:
       +materialized: view
     marts:
-      +materialized: table    # saved as real tables, fast for exports
+      +materialized: table

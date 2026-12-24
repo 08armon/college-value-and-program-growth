@@ -1,7 +1,5 @@
-# Descriptions and checks for the three lookup tables in this folder.
-# column_types makes sure the region and control codes load as whole numbers, so
-# they join to the integer codes in the staging models, and that the CIP family
-# codes load as text, so '01' keeps its leading zero.
+# Region and control codes load as integers to join to the staging models;
+# CIP family codes load as text so '01' keeps its leading zero.
 
 version: 2
 

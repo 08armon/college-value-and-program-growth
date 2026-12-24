@@ -1,7 +1,4 @@
-# Sources: where dbt finds the raw data files.
-# Each entry gives a short name to one raw file (or group of files) in data/raw/.
-# Models then refer to it as {{ source('raw', '<name>') }} instead of a file path.
-# Paths start with ../ because dbt runs from inside the college_dbt folder.
+# Raw files in data/raw/. Paths are relative to college_dbt/.
 # all_varchar=true reads every column as text, so values such as
 # "PrivacySuppressed" or "01.0999" arrive unchanged; staging models convert types.
 

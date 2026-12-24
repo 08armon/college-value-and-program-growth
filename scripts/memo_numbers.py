@@ -1,19 +1,14 @@
-"""Collect every number the findings memo needs and write them to analysis/memo_numbers.md.
+"""Write the figures cited in analysis/findings_memo.md to analysis/memo_numbers.md.
 
-It reads the three final tables (marts) from data/college.duckdb. Each section of the
-output is labelled with the placeholders it fills in analysis/findings_memo.md,
-for example [N_OUT] or [CS_GROWTH].
-
-Run it from the project folder, with the college environment active, after `dbt build`:
-    python scripts/memo_numbers.py
+Reads the dbt marts in data/college.duckdb.
 """
 from pathlib import Path
 
 import duckdb
 
-PROJECT = Path(__file__).resolve().parents[1]           # the project folder
+PROJECT = Path(__file__).resolve().parents[1]
 DATABASE = PROJECT / "data" / "college.duckdb"          # built by dbt
-OUTPUT = PROJECT / "analysis" / "memo_numbers.md"       # the numbers sheet this script writes
+OUTPUT = PROJECT / "analysis" / "memo_numbers.md"
 
 COMPARED = "('Outperforms peers', 'Close to peers', 'Underperforms peers')"   # verdicts that are real comparisons
 
@@ -29,13 +24,13 @@ PELL_BAND = """
 
 SECTIONS = [
     # ---------------------------------------------------------------- schools
-    ("1. Peer verdicts", "[N_COMPARED] = Outperforms + Close to peers + Underperforms", """
+    ("1. Peer verdicts", """
         select peer_verdict, count(*) as colleges, round(100.0 * count(*) / sum(count(*)) over (), 1) as pct
         from mart_institution_value
         group by all
         order by colleges desc
     """),
-    ("2. Outperformers by school type", "[N_OUT], [N_OUT_CHEAPER] = Total row; [N_UNDER] = underperform total", f"""
+    ("2. Outperformers by school type", f"""
         select
             case when grouping(school_type) = 1 then 'Total' else school_type end           as school_type_group,
             count(*) filter (where peer_verdict in {COMPARED})                               as compared,
@@ -46,8 +41,7 @@ SECTIONS = [
         group by rollup (school_type)
         order by grouping(school_type), compared desc
     """),
-    ("3. Outperformers that also cost less than their peers (top 10 by earnings gap)",
-     "[EX_1], [EX_2], [EX_3] = examples to name in Finding 1 (check they are well known and have a net price)", """
+    ("3. Outperformers that also cost less than their peers (top 10 by earnings gap)", """
         select
             institution_name,
             state,
@@ -62,7 +56,7 @@ SECTIONS = [
         order by earnings_gap desc
         limit 10
     """),
-    ("4. Graduation rate by selectivity", "[SEL_HIGH], [SEL_MID], [SEL_LESS] = median_graduation_pct", f"""
+    ("4. Graduation rate by selectivity", f"""
         select
             selectivity_band,
             count(graduation_rate)                       as colleges_with_rate,
@@ -71,7 +65,7 @@ SECTIONS = [
         group by all
         order by selectivity_band
     """),
-    ("5. Less-selective colleges that match selective ones", "[N_MATCH], [N_LESS]", """
+    ("5. Less-selective colleges that match selective ones", """
         with selective as (
             select median(graduation_rate) as benchmark
             from mart_institution_value
@@ -84,8 +78,7 @@ SECTIONS = [
         from mart_institution_value, selective s
         where selectivity_band like '3%'
     """),
-    ("6. Outcomes by share of students with Pell grants",
-     "[PELL_LOW], [PELL_HIGH] = median_earnings_gap_pct for the first and last bands", f"""
+    ("6. Outcomes by share of students with Pell grants", f"""
         select
             {PELL_BAND}                                                           as pell_band,
             count(*)                                                              as colleges,
@@ -100,7 +93,7 @@ SECTIONS = [
         order by pell_band
     """),
     # ---------------------------------------------------------------- programs
-    ("7. National bachelor's degrees, first and last year", "[DEG_START], [DEG_END], [DEG_CHANGE]", """
+    ("7. National bachelor's degrees, first and last year", """
         with totals as (select year, sum(awards) as bachelors from mart_program_trend group by year),
         ends as (select min(year) as y0, max(year) as y1 from totals)
         select
@@ -113,7 +106,7 @@ SECTIONS = [
         join totals f on f.year = e.y0
         join totals l on l.year = e.y1
     """),
-    ("8. Fields per quadrant", "[N_FH] = 'Faster growth, higher pay' fields; [DEG_FH] = its degrees a year; [MED_EARN]", """
+    ("8. Fields per quadrant", """
         select
             quadrant,
             count(*)                                        as fields,
@@ -124,7 +117,7 @@ SECTIONS = [
         group by all
         order by fields desc, quadrant          -- quadrant breaks ties, so the order never changes
     """),
-    ("9. Largest faster-growing, higher-paid fields", "[CS_GROWTH], [CS_EARN] = Computer Science row; [FIELD_1], [FIELD_2] = other examples", """
+    ("9. Largest faster-growing, higher-paid fields", """
         select
             field_name,
             field_family,
@@ -137,7 +130,7 @@ SECTIONS = [
         order by awards_end desc
         limit 10
     """),
-    ("10. Fastest-growing fields (any pay)", "context for Finding 2", """
+    ("10. Fastest-growing fields (any pay)", """
         select
             field_name,
             quadrant,
@@ -149,7 +142,7 @@ SECTIONS = [
         order by annual_growth_rate desc
         limit 10
     """),
-    ("11. Fastest-shrinking fields", "[DECLINE_1], [DECLINE_2]", """
+    ("11. Fastest-shrinking fields", """
         select
             field_name,
             quadrant,
@@ -162,7 +155,7 @@ SECTIONS = [
         order by annual_growth_rate
         limit 10
     """),
-    ("12. New fields (under 100 degrees a year in 2014-16, 500+ in 2022-24)", "[NEW_FIELDS]", """
+    ("12. New fields (under 100 degrees a year in 2014-16, 500+ in 2022-24)", """
         select
             field_name,
             round(awards_start) :: integer               as degrees_2014_16,
@@ -172,7 +165,7 @@ SECTIONS = [
         where awards_start < 100 and awards_end >= 500
         order by awards_end desc
     """),
-    ("13. Field families: share of all bachelor's degrees, first vs last year (largest changes)", "optional context for Finding 2", """
+    ("13. Field families: share of all bachelor's degrees, first vs last year (largest changes)", """
         with years as (select min(year) as y0, max(year) as y1 from mart_program_trend),
         shares as (
             select
@@ -222,11 +215,11 @@ def main():
 
     con = duckdb.connect(str(DATABASE), read_only=True)
     parts = ["# Numbers for the findings memo",
-             "Written by `scripts/memo_numbers.py` from the dbt marts. Each section names the "
-             "placeholders it fills in `analysis/findings_memo.md`. Percentages are rounded to one decimal; "
+             "Written by `scripts/memo_numbers.py` from the dbt marts. These are the figures cited in "
+             "`analysis/findings_memo.md`. Percentages are rounded to one decimal; "
              "gaps are against the peer-group median."]
-    for title, fills, sql in SECTIONS:
-        parts.append(f"## {title}\n\nFills: {fills}\n\n" + table(con, sql))
+    for title, sql in SECTIONS:
+        parts.append(f"## {title}\n\n" + table(con, sql))
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text("\n\n".join(parts) + "\n")

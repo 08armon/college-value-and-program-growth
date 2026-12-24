@@ -1,6 +1,4 @@
-# Checks on the intermediate models.
-# severity: warn reports a problem as a warning instead of a failure: used where a
-# few gaps are possible in the source data and should be looked at, not block the build.
+# severity: warn where the source data can have a few gaps.
 
 version: 2
 

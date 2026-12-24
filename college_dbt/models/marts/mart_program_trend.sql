@@ -46,7 +46,6 @@ select
     m.field_name,
     m.quadrant,
     f.awards,
-    -- window functions: compare each row with others without collapsing rows
     f.awards / sum(f.awards) over (partition by f.year)                 as share_of_all_bachelors,   -- 0.05 = 5%
     f.awards - lag(f.awards) over (partition by f.cip4 order by f.year) as change_from_prior_year
 from filled f

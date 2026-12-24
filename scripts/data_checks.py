@@ -1,23 +1,20 @@
-"""Write a data-quality report for the project to analysis/data_checks.md.
+"""Write a data-quality report on the dbt marts in data/college.duckdb to analysis/data_checks.md.
 
-It reads the three final tables (marts) from data/college.duckdb and reports:
-  1. national bachelor's first majors by year (should be close to 2 million a year);
+Sections:
+  1. national bachelor's first majors by year;
   2. schools in scope and their peer verdicts;
   3. how many schools have each key measure, by type of school;
   4. fields of study per growth/earnings quadrant;
-  5. a spot-check list: the largest schools, to compare with collegescorecard.ed.gov.
-
-Run it from the project folder, with the college environment active, after `dbt build`:
-    python scripts/data_checks.py
+  5. the ten largest schools, for comparison with collegescorecard.ed.gov.
 """
 from datetime import date
 from pathlib import Path
 
 import duckdb
 
-PROJECT = Path(__file__).resolve().parents[1]           # the project folder
+PROJECT = Path(__file__).resolve().parents[1]
 DATABASE = PROJECT / "data" / "college.duckdb"          # built by dbt
-REPORT = PROJECT / "analysis" / "data_checks.md"        # the report this script writes
+REPORT = PROJECT / "analysis" / "data_checks.md"
 
 
 def table(con, sql):
@@ -34,9 +31,9 @@ def table(con, sql):
             elif header == "year":
                 cells.append(str(value))            # 2024, not 2,024
             elif isinstance(value, float):
-                cells.append(f"{value:,.1f}")       # 1 decimal place, with thousands commas
+                cells.append(f"{value:,.1f}")
             elif isinstance(value, int):
-                cells.append(f"{value:,}")          # thousands commas
+                cells.append(f"{value:,}")
             else:
                 cells.append(str(value))
         lines.append("| " + " | ".join(cells) + " |")
@@ -51,7 +48,7 @@ def main():
     sections = [f"# Data checks\n\nGenerated on {date.today():%B %d, %Y} by `scripts/data_checks.py` from the dbt marts."]
 
     sections.append("## 1. National bachelor's first majors by year\n\n"
-                    "Expected: about 2 million a year, changing by a few percent at most.\n\n" + table(con, """
+                    "National totals are about 2 million a year and change by a few percent a year.\n\n" + table(con, """
         select
             year,
             sum(awards)                                                             as bachelors,
@@ -86,7 +83,7 @@ def main():
 
     sections.append("## 3. Coverage: share of schools with each measure (%)\n\n"
                     "Missing values come from the source data (privacy suppression, test-optional schools, "
-                    "open admissions). Report these in the README's limitations.\n\n" + table(con, """
+                    "open admissions).\n\n" + table(con, """
         select
             school_type,
             count(*)                                            as schools,
@@ -109,8 +106,8 @@ def main():
     """))
 
     sections.append("## 5. Spot-check list\n\n"
-                    "The ten largest schools in scope. Compare two or three with their pages on "
-                    "https://collegescorecard.ed.gov/: graduation rate, earnings and net price should match.\n\n" + table(con, """
+                    "The ten largest schools in scope, for comparison with their pages on "
+                    "https://collegescorecard.ed.gov/.\n\n" + table(con, """
         select
             institution_name,
             state,

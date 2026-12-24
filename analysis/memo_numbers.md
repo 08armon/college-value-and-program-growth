@@ -1,10 +1,8 @@
 # Numbers for the findings memo
 
-Written by `scripts/memo_numbers.py` from the dbt marts. Each section names the placeholders it fills in `analysis/findings_memo.md`. Percentages are rounded to one decimal; gaps are against the peer-group median.
+Written by `scripts/memo_numbers.py` from the dbt marts. These are the figures cited in `analysis/findings_memo.md`. Percentages are rounded to one decimal; gaps are against the peer-group median.
 
 ## 1. Peer verdicts
-
-Fills: [N_COMPARED] = Outperforms + Close to peers + Underperforms
 
 | peer_verdict | colleges | pct |
 |---|---|---|
@@ -17,8 +15,6 @@ Fills: [N_COMPARED] = Outperforms + Close to peers + Underperforms
 
 ## 2. Outperformers by school type
 
-Fills: [N_OUT], [N_OUT_CHEAPER] = Total row; [N_UNDER] = underperform total
-
 | school_type_group | compared | outperform | outperform_and_cheaper | underperform |
 |---|---|---|---|---|
 | Private nonprofit | 1,019 | 173 | 34 | 158 |
@@ -27,8 +23,6 @@ Fills: [N_OUT], [N_OUT_CHEAPER] = Total row; [N_UNDER] = underperform total
 | Total | 1,665 | 244 | 51 | 216 |
 
 ## 3. Outperformers that also cost less than their peers (top 10 by earnings gap)
-
-Fills: [EX_1], [EX_2], [EX_3] = examples to name in Finding 1 (check they are well known and have a net price)
 
 | institution_name | state | school_type | graduation_gap_pts | earnings_gap_pct | net_price | peer_net_price |
 |---|---|---|---|---|---|---|
@@ -45,8 +39,6 @@ Fills: [EX_1], [EX_2], [EX_3] = examples to name in Finding 1 (check they are we
 
 ## 4. Graduation rate by selectivity
 
-Fills: [SEL_HIGH], [SEL_MID], [SEL_LESS] = median_graduation_pct
-
 | selectivity_band | colleges_with_rate | median_graduation_pct |
 |---|---|---|
 | 1 Highly selective (<25%) | 89 | 91.7 |
@@ -56,15 +48,11 @@ Fills: [SEL_HIGH], [SEL_MID], [SEL_LESS] = median_graduation_pct
 
 ## 5. Less-selective colleges that match selective ones
 
-Fills: [N_MATCH], [N_LESS]
-
 | less_selective_with_rate | at_or_above_selective_median | selective_median_pct |
 |---|---|---|
 | 1,178 | 473 | 62.3 |
 
 ## 6. Outcomes by share of students with Pell grants
-
-Fills: [PELL_LOW], [PELL_HIGH] = median_earnings_gap_pct for the first and last bands
 
 | pell_band | colleges | compared | median_earnings_gap_pct | median_graduation_gap_pts | outperform | underperform |
 |---|---|---|---|---|---|---|
@@ -75,15 +63,11 @@ Fills: [PELL_LOW], [PELL_HIGH] = median_earnings_gap_pct for the first and last 
 
 ## 7. National bachelor's degrees, first and last year
 
-Fills: [DEG_START], [DEG_END], [DEG_CHANGE]
-
 | first_year | last_year | bachelors_first | bachelors_last | pct_change |
 |---|---|---|---|---|
 | 2014 | 2024 | 1,893,179 | 1,974,834 | 4.3 |
 
 ## 8. Fields per quadrant
-
-Fills: [N_FH] = 'Faster growth, higher pay' fields; [DEG_FH] = its degrees a year; [MED_EARN]
 
 | quadrant | fields | degrees_per_year_2022_24 | median_growth_pct | median_earnings |
 |---|---|---|---|---|
@@ -94,8 +78,6 @@ Fills: [N_FH] = 'Faster growth, higher pay' fields; [DEG_FH] = its degrees a yea
 | Slower growth, higher pay | 35 | 341,508 | -0.1 | 67,521 |
 
 ## 9. Largest faster-growing, higher-paid fields
-
-Fills: [CS_GROWTH], [CS_EARN] = Computer Science row; [FIELD_1], [FIELD_2] = other examples
 
 | field_name | field_family | degrees_2014_16 | degrees_2022_24 | growth_pct_a_year | earnings_5yr |
 |---|---|---|---|---|---|
@@ -112,8 +94,6 @@ Fills: [CS_GROWTH], [CS_EARN] = Computer Science row; [FIELD_1], [FIELD_2] = oth
 
 ## 10. Fastest-growing fields (any pay)
 
-Fills: context for Finding 2
-
 | field_name | quadrant | degrees_2022_24 | growth_pct_a_year | earnings_5yr |
 |---|---|---|---|---|
 | Research and Experimental Psychology. | Faster growth, lower pay | 16,546 | 14.8 | 62,885 |
@@ -128,8 +108,6 @@ Fills: context for Finding 2
 | Computer/Information Technology Administration and Management. | Faster growth, higher pay | 11,986 | 8.9 | 92,856 |
 
 ## 11. Fastest-shrinking fields
-
-Fills: [DECLINE_1], [DECLINE_2]
 
 | field_name | quadrant | degrees_2014_16 | degrees_2022_24 | growth_pct_a_year | earnings_5yr |
 |---|---|---|---|---|---|
@@ -146,8 +124,6 @@ Fills: [DECLINE_1], [DECLINE_2]
 
 ## 12. New fields (under 100 degrees a year in 2014-16, 500+ in 2022-24)
 
-Fills: [NEW_FIELDS]
-
 | field_name | degrees_2014_16 | degrees_2022_24 | earnings_5yr |
 |---|---|---|---|
 | Data Science. | 0 | 1,341 |  |
@@ -156,8 +132,6 @@ Fills: [NEW_FIELDS]
 | Electrical and Computer Engineering. | 0 | 654 |  |
 
 ## 13. Field families: share of all bachelor's degrees, first vs last year (largest changes)
-
-Fills: optional context for Finding 2
 
 | field_family | pct_of_all_first_year | pct_of_all_last_year | change_pts |
 |---|---|---|---|

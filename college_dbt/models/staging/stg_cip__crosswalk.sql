@@ -4,10 +4,6 @@
 -- characters are removed. Only six-digit codes (xx.xxxx) are kept: the crosswalk
 -- also has two- and four-digit summary rows, and rows for deleted codes have no
 -- valid new code.
---
--- If dbt says CIPCode2010 or CIPCode2020 does not exist, look at the crosswalk's
--- column names with the cip_crosswalk test from Part 3, Step 2 and change the two
--- names below to match.
 
 with source as (
 

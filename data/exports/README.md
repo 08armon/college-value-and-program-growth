@@ -1,6 +1,6 @@
 # Tableau exports
 
-CSV copies of the three dbt marts, written by `scripts/export_for_tableau.py` from `data/college.duckdb`. Tableau Public reads these files. Re-run the script after every `dbt build`. Empty cells are missing values (NULL).
+CSV copies of the three dbt marts, written by `scripts/export_for_tableau.py` from `data/college.duckdb`. Tableau Public reads these files. Empty cells are missing values (NULL).
 
 ## mart_institution_value.csv
 
